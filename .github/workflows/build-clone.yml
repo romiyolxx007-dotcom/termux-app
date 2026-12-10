@@ -15,6 +15,7 @@ jobs:
       - name: Rebrand to PolushTermux
         run: |
           find . -type f \( -name "*.gradle" -o -name "*.gradle.kts" -o -name "*.java" -o -name "*.kt" -o -name "*.xml" -o -name "*.c" -o -name "*.h" \) -exec sed -i 's/com\.termux/com.polush.termux/g' {} +
+          find . -type f \( -name "*.gradle" -o -name "*.gradle.kts" \) -exec sed -i 's/com\.polush\.termux:termux-am-library/com.termux:termux-am-library/g' {} +
           sed -i 's/>Termux</>PolushTermux</g' app/src/main/res/values/strings.xml
       - name: Build Debug APK
         run: |
