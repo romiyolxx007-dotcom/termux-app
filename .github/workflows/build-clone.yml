@@ -12,23 +12,20 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - name: Rebrand & Force Executable Permissions
+      - name: Rebrand to com.polush (Exact 10 chars)
         run: |
-          find . -type f \( -name "*.gradle" -o -name "*.gradle.kts" -o -name "*.java" -o -name "*.kt" -o -name "*.xml" -o -name "*.c" -o -name "*.cpp" -o -name "*.h" \) -exec sed -i 's/com\.termux/com.polush.termux/g' {} +
-          find . -type f \( -name "*.c" -o -name "*.cpp" -o -name "*.h" \) -exec sed -i 's/com_termux/com_polush_termux/g' {} +
-          find . -type f \( -name "*.gradle" -o -name "*.gradle.kts" \) -exec sed -i 's/com\.polush\.termux:termux-am-library/com.termux:termux-am-library/g' {} +
-          find . -type f \( -name "*.java" -o -name "*.kt" \) -exec sed -i 's/com\.polush\.termux\.am/com.termux.am/g' {} +
+          find . -type f \( -name "*.gradle" -o -name "*.gradle.kts" -o -name "*.java" -o -name "*.kt" -o -name "*.xml" -o -name "*.c" -o -name "*.cpp" -o -name "*.h" \) -exec sed -i 's/com\.termux/com.polush/g' {} +
+          find . -type f \( -name "*.c" -o -name "*.cpp" -o -name "*.h" \) -exec sed -i 's/com_termux/com_polush/g' {} +
+          find . -type f \( -name "*.gradle" -o -name "*.gradle.kts" \) -exec sed -i 's/com\.polush:termux-am-library/com.termux:termux-am-library/g' {} +
+          find . -type f \( -name "*.java" -o -name "*.kt" \) -exec sed -i 's/com\.polush\.am/com.termux.am/g' {} +
           sed -i 's/>Termux</>PolushTermux</g' app/src/main/res/values/strings.xml
-          find . -name "TermuxInstaller.java" -exec sed -i 's/0700/0755/g' {} +
-          find . -name "TermuxInstaller.java" -exec sed -i 's/Os\.chmod(targetFile\.getAbsolutePath(), 0755);/Os.chmod(targetFile.getAbsolutePath(), 0755); Runtime.getRuntime().exec(new String[]{"chmod", "-R", "755", TERMUX_STAGING_PREFIX_DIR_PATH}).waitFor();/g' {} +
-      - name: Build Debug APK
+      - name: Patch Bootstrap (Same Byte Length) & Build APK
         run: |
           chmod +x gradlew
           ./gradlew :app:downloadBootstraps
           for zip in $(find . -name "bootstrap-*.zip"); do
             mkdir -p tmp_boot && unzip -q "$zip" -d tmp_boot
-            find tmp_boot -type f -exec sed -i 's|/data/data/com\.termux|/data/data/com.polush.termux|g' {} + 2>/dev/null || true
-            sed -i 's|/data/data/com\.termux|/data/data/com.polush.termux|g' tmp_boot/SYMLINKS.txt 2>/dev/null || true
+            LC_ALL=C find tmp_boot -type f -exec sed -i 's|/data/data/com\.termux|/data/data/com.polush|g' {} + 2>/dev/null || true
             (cd tmp_boot && zip -q -r "../patched.zip" .)
             mv patched.zip "$zip"
             rm -rf tmp_boot
