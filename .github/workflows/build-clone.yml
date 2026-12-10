@@ -14,7 +14,8 @@ jobs:
           java-version: '17'
       - name: Rebrand to PolushTermux
         run: |
-          find . -type f \( -name "*.gradle" -o -name "*.gradle.kts" -o -name "*.java" -o -name "*.kt" -o -name "*.xml" -o -name "*.c" -o -name "*.h" \) -exec sed -i 's/com\.termux/com.polush.termux/g' {} +
+          find . -type f \( -name "*.gradle" -o -name "*.gradle.kts" -o -name "*.java" -o -name "*.kt" -o -name "*.xml" -o -name "*.c" -o -name "*.cpp" -o -name "*.h" \) -exec sed -i 's/com\.termux/com.polush.termux/g' {} +
+          find . -type f \( -name "*.c" -o -name "*.cpp" -o -name "*.h" \) -exec sed -i 's/com_termux/com_polush_termux/g' {} +
           find . -type f \( -name "*.gradle" -o -name "*.gradle.kts" \) -exec sed -i 's/com\.polush\.termux:termux-am-library/com.termux:termux-am-library/g' {} +
           find . -type f \( -name "*.java" -o -name "*.kt" \) -exec sed -i 's/com\.polush\.termux\.am/com.termux.am/g' {} +
           sed -i 's/>Termux</>PolushTermux</g' app/src/main/res/values/strings.xml
