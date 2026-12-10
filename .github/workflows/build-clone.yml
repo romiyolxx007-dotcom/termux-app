@@ -1,0 +1,27 @@
+name: Build Termux Clone
+on:
+  workflow_dispatch:
+  push:
+    branches: [ master ]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - name: Rebrand to PolushTermux
+        run: |
+          find . -type f \( -name "*.gradle" -o -name "*.gradle.kts" -o -name "*.java" -o -name "*.kt" -o -name "*.xml" -o -name "*.c" -o -name "*.h" \) -exec sed -i 's/com\.termux/com.polush.termux/g' {} +
+          sed -i 's/>Termux</>PolushTermux</g' app/src/main/res/values/strings.xml
+      - name: Build Debug APK
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: PolushTermux-APK
+          path: app/build/outputs/apk/debug/*.apk
